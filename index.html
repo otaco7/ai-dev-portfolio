@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mika — AI Developer Portfolio</title>
+<meta name="description" content="Claude Codeを活用したAI自動化・Web自動化のポートフォリオ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #080808;
+  --bg-2: #0f0f0f;
+  --bg-3: #161616;
+  --bg-4: #1e1e1e;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(255,255,255,0.14);
+  --text-1: #f0f0f0;
+  --text-2: #a0a0a0;
+  --text-3: #555;
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.12);
+  --green-border: rgba(74,222,128,0.25);
+  --radius: 12px;
+  --radius-sm: 6px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== NOISE TEXTURE OVERLAY ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ===== GLOW ===== */
+.glow-orb {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,222,128,0.04) 0%, transparent 70%);
+  top: -200px;
+  left: -100px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span { color: var(--green); }
+
+.nav-links { display: flex; gap: 2rem; }
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--text-2);
+  text-decoration: none;
+  transition: color var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.nav-links a:hover { color: var(--text-1); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem 3rem 5rem;
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 .accent { color: var(--green); }
+
+.hero-desc {
+  font-size: 16px;
+  color: var(--text-2);
+  max-width: 480px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.6rem;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all var(--transition);
+  font-family: inherit;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #0a0a0a;
+}
+
+.btn-primary:hover {
+  background: #6ee7a0;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--border-hover);
+}
+
+.btn-ghost:hover {
+  color: var(--text-1);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-scroll::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--text-3));
+}
+
+/* ===== STATS BAR ===== */
+.stats-bar {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.stat { text-align: center; }
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.stat-num span { color: var(--green); }
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ===== SECTION SHARED ===== */
+section { position: relative; z-index: 1; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.section-tag {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ===== PROJECTS ===== */
+.projects {
+  padding: 6rem 3rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.project-card {
+  background: var(--bg-2);
+  cursor: pointer;
+  transition: background var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--green-dim) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.project-card:hover { background: var(--bg-3); }
+.project-card:hover::after { opacity: 1; }
+
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1), opacity var(--transition);
+  opacity: 0.75;
+  filter: grayscale(20%);
+}
+
+.project-card:hover .card-img-wrap img {
+  transform: scale(1.04);
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 50%);
+}
+
+.card-num {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-body {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.card-level {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.card-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--green);
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.about-text h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.about-text p {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.9;
+  margin-bottom: 1rem;
+}
+
+.about-skills h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.skill-group {
+  margin-bottom: 2rem;
+}
+
+.skill-group-label {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 0.6rem;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-pill {
+  font-size: 12px;
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: all var(--transition);
+}
+
+.skill-pill:hover {
+  border-color: var(--green-border);
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 680px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 2rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.timeline-item:first-child { border-top: 1px solid var(--border); }
+
+.timeline-date {
+  font-size: 12px;
+  color: var(--text-3);
+  padding-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-content h4 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-1);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-content p {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.timeline-badge {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--green);
+  background: var(--green-dim);
+  border: 1px solid var(--green-border);
+  padding: 1px 7px;
+  border-radius: 20px;
+  margin-top: 8px;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  padding: 6rem 3rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--text-1);
+  margin-bottom: 1rem;
+}
+
+.contact p {
+  font-size: 15px;
+  color: var(--text-2);
+  margin-bottom: 2.5rem;
+}
+
+.contact-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.75rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer p { font-size: 12px; color: var(--text-3); }
+
+.footer-links { display: flex; gap: 1.5rem; }
+
+.footer-links a {
+  font-size: 12px;
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover { color: var(--text-2); }
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== MODAL ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  background: var(--bg-3);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius);
+  max-width: 760px;
+  width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: scale(0.96) translateY(8px);
+  transition: transform 0.2s;
+}
+
+.modal-backdrop.open .modal {
+  transform: scale(1) translateY(0);
+}
+
+.modal-img {
+  width: 100%;
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+.modal-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.modal-sub {
+  font-size: 13px;
+  color: var(--text-3);
+  margin-bottom: 1.25rem;
+}
+
+.modal-desc {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bg-4);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.modal-close:hover { background: var(--bg-3); color: var(--text-1); }
+.modal { position: relative; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: 2px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.25rem; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-scroll { left: 1.5rem; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 1.5rem; gap: 1.5rem; }
+  .projects { padding: 4rem 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .about { padding: 4rem 1.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .timeline { padding: 4rem 1.5rem; }
+  .contact { padding: 4rem 1.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb"></div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModalBtn()">×</button>
+    <img class="modal-img" id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <div class="card-tags" id="modal-tags" style="margin-bottom:1rem;"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-sub" id="modal-sub"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mika<span>.</span></div>
+  <div class="nav-links">
+    <a href="#projects">実績</a>
+    <a href="#about">About</a>
+    <a href="#contact">連絡先</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Available for work</div>
+  <h1>
+    Claude Codeで<br>
+    <span class="accent">自動化</span>を実現する<br>
+    AI開発者
+  </h1>
+  <p class="hero-desc">
+    Claude Code の SubAgents・Skills・Web自動化を駆使し、
+    コンテンツ生成・スクレイピング・ブラウザ操作を自動化。
+    AIを実用レベルで活用するエンジニアです。
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">実績を見る →</a>
+    <a href="#contact" class="btn btn-ghost">連絡する</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar fade-in">
+  <div class="stat">
+    <div class="stat-num">6<span>+</span></div>
+    <div class="stat-label">Projects</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3<span>+</span></div>
+    <div class="stat-label">Skills Built</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5k<span>+</span></div>
+    <div class="stat-label">Lines Generated</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">Claude Code</div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects fade-in" id="projects">
+  <div class="section-header">
+    <span class="section-tag">Projects</span>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card" onclick="openModal(0)">
+      <div class="card-img-wrap">
+        <img src="images/課題初級.png" alt="Yahoo!ニューススクレイピング">
+        <div class="card-overlay"></div>
+        <span class="card-num">01</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Beginner</div>
+        <div class="card-title">Web スクレイピング</div>
+        <div class="card-sub">Yahoo!ニューストップ記事を自動取得・一覧化</div>
+        <div class="card-tags">
+          <span class="tag">Claude in Chrome</span>
+          <span class="tag">スクレイピング</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal(1)">
+      <div class="card-img-wrap">
+        <img src="images/課題中級.png" alt="Seleniumログイン自動化">
+        <div class="card-overlay"></div>
+        <span class="card-num">02</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Intermediate</div>
+        <div class="card-title">ログイン自動化</div>
+        <div class="card-sub">Seleniumで認証フローをエンドツーエンド自動実行</div>
+        <div class="card-tags">
+          <span class="tag">Selenium</span>
+          <span class="tag">Web自動化</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal(2)">
+      <div class="card-img-wrap">
+        <img src="images/0514課題.png" alt="README要約">
+        <div class="card-overlay"></div>
+        <span class="card-num">03</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Skill</div>
+        <div class="card-title">README 要約</div>
+        <div class="card-sub">summarize-file スキルで構造化サマリーを自動生成</div>
+        <div class="card-tags">
+          <span class="tag">Skills</span>
+          <span class="tag">Claude Code</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal(3)">
+      <div class="card-img-wrap">
+        <img src="images/2.png" alt="SEOブログ記事生成">
+        <div class="card-overlay"></div>
+        <span class="card-num">04</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Content</div>
+        <div class="card-title">SEO 記事自動生成</div>
+        <div class="card-sub">seo-blog-writer で3000文字のSEO最適化記事を生成</div>
+        <div class="card-tags">
+          <span class="tag">seo-blog-writer</span>
+          <span class="tag">SubAgents</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal(4)">
+      <div class="card-img-wrap">
+        <img src="images/1.png" alt="Skill Creator">
+        <div class="card-overlay"></div>
+        <span class="card-num">05</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Advanced</div>
+        <div class="card-title">カスタム Skill 作成</div>
+        <div class="card-sub">seo-heading-analyzer スキルをゼロから開発・登録</div>
+        <div class="card-tags">
+          <span class="tag">skill-creator</span>
+          <span class="tag">Claude Code</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="openModal(5)">
+      <div class="card-img-wrap">
+        <img src="images/5338baf08c09a28b.png" alt="技術記事生成">
+        <div class="card-overlay"></div>
+        <span class="card-num">06</span>
+      </div>
+      <div class="card-body">
+        <div class="card-level">Content</div>
+        <div class="card-title">技術記事生成 5000字</div>
+        <div class="card-sub">SubAgents/Skills/Commands を解説する長文記事を自動生成</div>
+        <div class="card-tags">
+          <span class="tag">seo-blog-writer</span>
+          <span class="tag">char-count</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about fade-in" id="about">
+  <div class="section-header">
+    <span class="section-tag">About</span>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>AIを道具として<br>使いこなす開発者</h2>
+      <p>
+        Claude Code を中心に、SubAgents・Skills・Commandsを組み合わせた
+        AI自動化の実装に取り組んでいます。
+      </p>
+      <p>
+        Web スクレイピング・ブラウザ自動操作・コンテンツ生成など、
+        実務で使えるレベルのAI活用を追求しています。
+      </p>
+      <p>
+        「AIに何ができるか」を実際に手を動かして検証し、
+        その成果をポートフォリオとして公開しています。
+      </p>
+    </div>
+
+    <div class="about-skills">
+      <h3>Skills & Tools</h3>
+
+      <div class="skill-group">
+        <div class="skill-group-label">AI / Automation</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Claude Code</span>
+          <span class="skill-pill">SubAgents</span>
+          <span class="skill-pill">Skills / Commands</span>
+          <span class="skill-pill">Claude in Chrome</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Web</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Selenium</span>
+          <span class="skill-pill">Web スクレイピング</span>
+          <span class="skill-pill">HTML / CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">Content</div>
+        <div class="skill-pills">
+          <span class="skill-pill">SEO 最適化</span>
+          <span class="skill-pill">コンテンツ自動生成</span>
+          <span class="skill-pill">記事構造分析</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline fade-in">
+  <div class="section-header">
+    <span class="section-tag">Activity</span>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="timeline-list">
+    <div class="timeline-item">
+      <div class="timeline-date">2026.06</div>
+      <div class="timeline-content">
+        <h4>カスタム Skill 開発 — seo-heading-analyzer</h4>
+        <p>SEO見出し構造を自動分析するスキルをゼロから設計・実装</p>
+        <span class="timeline-badge">skill-creator</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2026.06</div>
+      <div class="timeline-content">
+        <h4>技術記事 5000字 自動生成</h4>
+        <p>SubAgents/Skills/Commands の解説記事を char-count で品質管理しながら生成</p>
+        <span class="timeline-badge">seo-blog-writer</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2026.05</div>
+      <div class="timeline-content">
+        <h4>SEO ブログ記事 3000字生成</h4>
+        <p>在宅ワーク生産性向上をテーマに、SEO最適化された長文記事を自動生成</p>
+        <span class="timeline-badge">SubAgents</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2026.05</div>
+      <div class="timeline-content">
+        <h4>Selenium ログイン自動化</h4>
+        <p>外部サイトへの認証フロー（入力→クリック→遷移確認）を完全自動化</p>
+        <span class="timeline-badge">Web自動化</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">2026.05</div>
+      <div class="timeline-content">
+        <h4>Yahoo!ニュース スクレイピング</h4>
+        <p>Claude in Chrome を使い、トップ記事の取得・表示を自動化</p>
+        <span class="timeline-badge">スクレイピング</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact fade-in" id="contact">
+  <div class="section-header">
+    <span class="section-tag">Contact</span>
+    <div class="section-divider"></div>
+  </div>
+  <h2>Let's connect.</h2>
+  <p>AI開発・自動化についてお気軽にご連絡ください</p>
+  <div class="contact-links">
+    <a href="mailto:mikasuzuki04096@gmail.com" class="btn btn-primary">メールを送る →</a>
+    <a href="https://github.com/otaco7" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Mika. Built with Claude Code.</p>
+  <div class="footer-links">
+    <a href="https://github.com/otaco7" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:mikasuzuki04096@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+const projects = [
+  {
+    img: 'images/課題初級.png',
+    title: 'Web スクレイピング',
+    sub: '課題 — Beginner Level',
+    tags: ['Claude in Chrome', 'スクレイピング'],
+    desc: 'Claude in Chrome MCP を使い、Yahoo!ニュースのトップページから最新記事を自動取得・一覧化するタスクを実装。ブラウザ操作をコードなしで自動化しました。'
+  },
+  {
+    img: 'images/課題中級.png',
+    title: 'ログイン自動化',
+    sub: '課題 — Intermediate Level',
+    tags: ['Selenium', 'Web自動化'],
+    desc: 'Seleniumを使って外部サービスへのログインフロー（フォーム入力 → ボタンクリック → 画面遷移確認）をエンドツーエンドで自動化。セキュアエリアへのアクセスを確認しました。'
+  },
+  {
+    img: 'images/0514課題.png',
+    title: 'README 要約',
+    sub: '課題 — Skills活用',
+    tags: ['Skills', 'summarize-file', 'Claude Code'],
+    desc: 'Claude Code の summarize-file スキルを活用し、README.md ファイルを「タイトル・トピック・結論・改善提案」の構造化フォーマットで自動要約。スキルの実用性を検証しました。'
+  },
+  {
+    img: 'images/2.png',
+    title: 'SEO 記事自動生成',
+    sub: 'Content Generation',
+    tags: ['seo-blog-writer', 'SubAgents', 'SEO'],
+    desc: '在宅ワークの生産性向上をテーマに、seo-blog-writer SubAgent で3000文字のSEO最適化記事を自動生成。見出し構造の分析・改善提案まで一括実行しました。'
+  },
+  {
+    img: 'images/1.png',
+    title: 'カスタム Skill 作成',
+    sub: 'Advanced — skill-creator',
+    tags: ['skill-creator', 'Claude Code', 'SubAgents'],
+    desc: 'anthropic-skills:skill-creator を使って seo-heading-analyzer スキルをゼロから設計・実装・登録。SKILL.md とスクリプトを作成し、seo-blog-writer のフロントマターにも追加しました。'
+  },
+  {
+    img: 'images/5338baf08c09a28b.png',
+    title: '技術記事生成 5000字',
+    sub: 'Content Generation',
+    tags: ['seo-blog-writer', 'char-count', 'SubAgents'],
+    desc: 'Claude Code の SubAgents・Skills・Commands を解説する5000字の技術記事を自動生成。char-count スキルで文字数を確認しながら品質管理し、目標文字数の94%を達成しました。'
+  }
+];
+
+function openModal(i) {
+  const p = projects[i];
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-img').alt = p.title;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-sub').textContent = p.sub;
+  document.getElementById('modal-desc').textContent = p.desc;
+  const tagsEl = document.getElementById('modal-tags');
+  tagsEl.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalBtn();
+}
+
+function closeModalBtn() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
