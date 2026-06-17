@@ -7,7 +7,8 @@
 <meta name="description" content="Claude Codeを活用したAI自動化・Web自動化のポートフォリオ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ===== RESET & BASE ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -302,6 +303,11 @@ section { position: relative; z-index: 1; }
   transition: background var(--transition);
   position: relative;
   overflow: hidden;
+  border: none;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
 }
 
 .project-card::after {
@@ -703,10 +709,10 @@ footer p { font-size: 12px; color: var(--text-3); }
 <div class="glow-orb"></div>
 
 <!-- MODAL -->
-<div class="modal-backdrop" id="modal" onclick="closeModal(event)">
-  <div class="modal" id="modal-content">
-    <button class="modal-close" onclick="closeModalBtn()">×</button>
-    <img class="modal-img" id="modal-img" src="" alt="">
+<div class="modal-backdrop" id="modal" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal-content" tabindex="-1">
+    <button class="modal-close" onclick="closeModalBtn()" aria-label="閉じる">×</button>
+    <img class="modal-img" id="modal-img" src="" alt="" aria-hidden="true">
     <div class="modal-body">
       <div class="card-tags" id="modal-tags" style="margin-bottom:1rem;"></div>
       <h2 class="modal-title" id="modal-title"></h2>
@@ -775,9 +781,9 @@ footer p { font-size: 12px; color: var(--text-3); }
 
   <div class="projects-grid">
 
-    <div class="project-card" onclick="openModal(0)">
+    <button class="project-card" onclick="openModal(0)" aria-label="Web スクレイピングの詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/課題初級.png" alt="Yahoo!ニューススクレイピング">
+        <img src="images/project-01-beginner.png" alt="Yahoo!ニューストップ記事の自動取得画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">01</span>
       </div>
@@ -790,11 +796,11 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">スクレイピング</span>
         </div>
       </div>
-    </div>
+    </button>
 
-    <div class="project-card" onclick="openModal(1)">
+    <button class="project-card" onclick="openModal(1)" aria-label="ログイン自動化の詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/課題中級.png" alt="Seleniumログイン自動化">
+        <img src="images/project-02-intermediate.png" alt="Seleniumによるログイン自動化の実行画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">02</span>
       </div>
@@ -807,11 +813,11 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">Web自動化</span>
         </div>
       </div>
-    </div>
+    </button>
 
-    <div class="project-card" onclick="openModal(2)">
+    <button class="project-card" onclick="openModal(2)" aria-label="README要約の詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/0514課題.png" alt="README要約">
+        <img src="images/project-03-readme.png" alt="README要約スキルの実行結果画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">03</span>
       </div>
@@ -824,11 +830,11 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">Claude Code</span>
         </div>
       </div>
-    </div>
+    </button>
 
-    <div class="project-card" onclick="openModal(3)">
+    <button class="project-card" onclick="openModal(3)" aria-label="SEO記事自動生成の詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/2.png" alt="SEOブログ記事生成">
+        <img src="images/project-04-seo-article.png" alt="SEO最適化記事の自動生成画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">04</span>
       </div>
@@ -841,11 +847,11 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">SubAgents</span>
         </div>
       </div>
-    </div>
+    </button>
 
-    <div class="project-card" onclick="openModal(4)">
+    <button class="project-card" onclick="openModal(4)" aria-label="カスタムSkill作成の詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/1.png" alt="Skill Creator">
+        <img src="images/project-05-skill-creator.png" alt="seo-heading-analyzerスキル開発画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">05</span>
       </div>
@@ -858,11 +864,11 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">Claude Code</span>
         </div>
       </div>
-    </div>
+    </button>
 
-    <div class="project-card" onclick="openModal(5)">
+    <button class="project-card" onclick="openModal(5)" aria-label="技術記事生成5000字の詳細を見る">
       <div class="card-img-wrap">
-        <img src="images/5338baf08c09a28b.png" alt="技術記事生成">
+        <img src="images/project-06-tech-article.png" alt="5000字技術記事の自動生成画面" loading="lazy">
         <div class="card-overlay"></div>
         <span class="card-num">06</span>
       </div>
@@ -875,7 +881,7 @@ footer p { font-size: 12px; color: var(--text-3); }
           <span class="tag">char-count</span>
         </div>
       </div>
-    </div>
+    </button>
 
   </div>
 </section>
@@ -1015,42 +1021,42 @@ footer p { font-size: 12px; color: var(--text-3); }
 <script>
 const projects = [
   {
-    img: 'images/課題初級.png',
+    img: 'images/project-01-beginner.png',
     title: 'Web スクレイピング',
     sub: '課題 — Beginner Level',
     tags: ['Claude in Chrome', 'スクレイピング'],
     desc: 'Claude in Chrome MCP を使い、Yahoo!ニュースのトップページから最新記事を自動取得・一覧化するタスクを実装。ブラウザ操作をコードなしで自動化しました。'
   },
   {
-    img: 'images/課題中級.png',
+    img: 'images/project-02-intermediate.png',
     title: 'ログイン自動化',
     sub: '課題 — Intermediate Level',
     tags: ['Selenium', 'Web自動化'],
     desc: 'Seleniumを使って外部サービスへのログインフロー（フォーム入力 → ボタンクリック → 画面遷移確認）をエンドツーエンドで自動化。セキュアエリアへのアクセスを確認しました。'
   },
   {
-    img: 'images/0514課題.png',
+    img: 'images/project-03-readme.png',
     title: 'README 要約',
     sub: '課題 — Skills活用',
     tags: ['Skills', 'summarize-file', 'Claude Code'],
     desc: 'Claude Code の summarize-file スキルを活用し、README.md ファイルを「タイトル・トピック・結論・改善提案」の構造化フォーマットで自動要約。スキルの実用性を検証しました。'
   },
   {
-    img: 'images/2.png',
+    img: 'images/project-04-seo-article.png',
     title: 'SEO 記事自動生成',
     sub: 'Content Generation',
     tags: ['seo-blog-writer', 'SubAgents', 'SEO'],
     desc: '在宅ワークの生産性向上をテーマに、seo-blog-writer SubAgent で3000文字のSEO最適化記事を自動生成。見出し構造の分析・改善提案まで一括実行しました。'
   },
   {
-    img: 'images/1.png',
+    img: 'images/project-05-skill-creator.png',
     title: 'カスタム Skill 作成',
     sub: 'Advanced — skill-creator',
     tags: ['skill-creator', 'Claude Code', 'SubAgents'],
     desc: 'anthropic-skills:skill-creator を使って seo-heading-analyzer スキルをゼロから設計・実装・登録。SKILL.md とスクリプトを作成し、seo-blog-writer のフロントマターにも追加しました。'
   },
   {
-    img: 'images/5338baf08c09a28b.png',
+    img: 'images/project-06-tech-article.png',
     title: '技術記事生成 5000字',
     sub: 'Content Generation',
     tags: ['seo-blog-writer', 'char-count', 'SubAgents'],
@@ -1058,17 +1064,27 @@ const projects = [
   }
 ];
 
+let lastFocused = null;
+
 function openModal(i) {
   const p = projects[i];
+  lastFocused = document.activeElement;
   document.getElementById('modal-img').src = p.img;
   document.getElementById('modal-img').alt = p.title;
   document.getElementById('modal-title').textContent = p.title;
   document.getElementById('modal-sub').textContent = p.sub;
   document.getElementById('modal-desc').textContent = p.desc;
   const tagsEl = document.getElementById('modal-tags');
-  tagsEl.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  tagsEl.innerHTML = '';
+  p.tags.forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'tag';
+    span.textContent = t;
+    tagsEl.appendChild(span);
+  });
   document.getElementById('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('modal-content').focus();
 }
 
 function closeModal(e) {
@@ -1078,6 +1094,7 @@ function closeModal(e) {
 function closeModalBtn() {
   document.getElementById('modal').classList.remove('open');
   document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
